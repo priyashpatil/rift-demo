@@ -11,15 +11,20 @@ agent: claude
 
 # Hooks run shell commands at worktree lifecycle events.
 # The RIFT_WORKTREE environment variable is set to the branch name.
+
+# --- Mode 1: Shared postgres (default) ---
+# Single postgres instance, per-worktree database.
+# Start postgres once from main repo: docker compose up -d
 hooks:
-  # Runs when a worktree is created or opened.
   open: bash scripts/bootstrap.sh
-
-  # Runs when you jump to an existing worktree.
   jump: bash scripts/bootstrap.sh
-
-  # Runs before a worktree is closed.
   # close:
-
-  # Runs before stale worktrees are purged.
   # purge:
+
+# --- Mode 2: Full isolation (uncomment to use) ---
+# Each worktree gets its own postgres on a unique port.
+# hooks:
+#   open: bash scripts/bootstrap-isolated.sh && docker compose -f docker-compose-2.yml up -d
+#   jump: bash scripts/bootstrap-isolated.sh
+#   close: docker compose -f docker-compose-2.yml down
+#   purge: docker compose -f docker-compose-2.yml down -v

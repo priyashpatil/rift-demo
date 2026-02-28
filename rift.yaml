@@ -1,0 +1,25 @@
+# Rift project configuration
+# Docs: https://rift.priyashpatil.com/hooks/
+
+# Editor to open worktrees in.
+# Options: code, cursor, windsurf
+editor: code
+
+# AI coding agent to launch in new worktrees (any CLI command).
+# Examples: claude, aider, copilot
+agent: claude
+
+# Hooks run shell commands at worktree lifecycle events.
+# The RIFT_WORKTREE environment variable is set to the branch name.
+hooks:
+  # Runs when a worktree is created or opened.
+  open: bash scripts/bootstrap.sh && docker compose up -d
+
+  # Runs when you jump to an existing worktree.
+  jump: bash scripts/bootstrap.sh
+
+  # Runs before a worktree is closed.
+  close: docker compose down
+
+  # Runs before stale worktrees are purged.
+  purge: docker compose down -v
